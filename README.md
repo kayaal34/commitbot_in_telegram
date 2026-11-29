@@ -20,10 +20,27 @@ Bu proje, belirlenen GitHub depolarında (repository) gerçekleşen her **commit
 ## 🚀 Kurulum ve Dağıtım
 
 ### 1. Yerel Kurulum
-1. Projeyi klonlayın: `git clone https://github.com/kayaal34/github-telegram-bot.git`
+1. Projeyi klonlayın: `git clone https://github.com/kayaal34/commitbot_in_telegram.git`
 2. Gereksinimleri yükleyin: `pip install -r requirements.txt`
-3. `.env` dosyası oluşturun ve bilgilerinizi girin:
-   ```env
-   TELEGRAM_TOKEN=your_bot_token
-   TELEGRAM_CHAT_ID=your_chat_id
-   GITHUB_WEBHOOK_SECRET=webhook_secret # GitHub webhook ayarındaki Secret, isteğe bağlı
+3. Ortam değişkenlerini tanımlayın (uygulama `.env` dosyasını otomatik okumaz):
+   ```bash
+   export TELEGRAM_TOKEN=your_bot_token
+   export TELEGRAM_CHAT_ID=your_chat_id
+   export GITHUB_WEBHOOK_SECRET=webhook_secret  # GitHub webhook ayarındaki Secret, isteğe bağlı
+   ```
+4. Çalıştırın: `python app.py` (varsayılan port 10000, `PORT` ile değiştirilebilir) veya `gunicorn app:app`.
+
+### 2. GitHub Webhook Ayarı
+Depo ayarlarında **Webhooks > Add webhook** ile şunları girin:
+* **Payload URL:** `https://<sunucu-adresiniz>/webhook`
+* **Content type:** `application/json`
+* **Secret:** `GITHUB_WEBHOOK_SECRET` ile aynı değer (tanımladıysanız)
+* **Events:** Just the push event
+
+`GET /` adresi sağlık kontrolü için "Bot ayakta" yanıtı döner.
+
+### 3. Testler
+```bash
+pip install pytest
+python -m pytest -q
+```
